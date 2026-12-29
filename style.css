@@ -1,27 +1,33 @@
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
 }
+
 body {
   font-family: "DM Sans", sans-serif;
   color: #172c22;
   background: #fbfdfb;
   overflow-x: hidden;
 }
+
 a {
   color: inherit;
   text-decoration: none;
 }
+
 button,
 input {
   font: inherit;
 }
-.kepala-halaman {
+
+.navbar {
   height: 82px;
   padding: 0 max(calc((100% - 1180px) / 2), 5.5%);
   display: flex;
@@ -34,13 +40,15 @@ input {
   z-index: 20;
   backdrop-filter: blur(14px);
 }
-.merek,
-.merek-bawah {
+
+.brand,
+.footerBrand {
   display: flex;
   align-items: center;
   gap: 10px;
 }
-.logo {
+
+.logoEco {
   width: 39px;
   height: 39px;
   border-radius: 13px 13px 13px 4px;
@@ -51,37 +59,44 @@ input {
   font: 800 24px Manrope;
   transform: rotate(-5deg);
 }
-.nama-merek {
+
+.brandName {
   font: 800 22px Manrope;
   letter-spacing: -1px;
 }
-.nama-merek > span {
+
+.brandName > span {
   color: #138a4b;
 }
-.nama-merek small,
-.merek-bawah small {
+
+.brandName small,
+.footerBrand small {
   display: block;
   font: 700 8px "DM Sans";
   letter-spacing: 1.05px;
   color: #718078;
   margin-top: 1px;
 }
-.menu-atas {
+
+.navMenu {
   display: flex;
   gap: 34px;
   align-items: center;
 }
-.menu-atas a {
+
+.navMenu a {
   font-size: 13px;
   font-weight: 600;
   color: #5e6d64;
   transition: 0.2s;
 }
-.menu-atas a:hover,
-.menu-atas .aktif {
+
+.navMenu a:hover,
+.navMenu .active {
   color: #138a4b;
 }
-.tombol-coba {
+
+.btnNav {
   background: #138a4b;
   color: white;
   padding: 12px 19px;
@@ -90,10 +105,12 @@ input {
   font-weight: 700;
   box-shadow: 0 7px 18px #138a4b30;
 }
-.tombol-coba span {
+
+.btnNav span {
   margin-left: 9px;
 }
-.pembuka {
+
+.hero {
   max-width: 1180px;
   min-height: 520px;
   margin: auto;
@@ -104,11 +121,13 @@ input {
   position: relative;
   isolation: isolate;
 }
-.tulisan-pembuka {
+
+.heroContent {
   max-width: 530px;
   z-index: 2;
 }
-.judul-kecil {
+
+.sectionTag {
   font-size: 10px;
   letter-spacing: 1.65px;
   font-weight: 800;
@@ -117,43 +136,50 @@ input {
   align-items: center;
   gap: 9px;
 }
-.warna-hijau{
+
+.textGreen {
   color: #2fbd70;
 }
-.titik-kedip,
-.titik-nyala {
+
+.pulseDot,
+.statusDot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #2fbd70;
   box-shadow: 0 0 0 4px #2fbd7020;
 }
-.pembuka h1 {
+
+.hero h1 {
   font: 800 clamp(46px, 5.3vw, 69px) / 1.08 Manrope;
   letter-spacing: -3.5px;
   margin: 22px 0 18px;
   color: #142a20;
 }
-.pembuka h1 span,
-.judul-bagian h2 span,
-.kenalan-pemindai h2 span,
-.judul-tips h2 span,
-.ajakan-bawah h2 span {
+
+.hero h1 span,
+.sectionHeading h2 span,
+.scannerIntro h2 span,
+.ecoHeading h2 span,
+.bottomCta h2 span {
   color: #138a4b;
 }
-.penjelasan-pembuka {
+
+.heroDesc {
   max-width: 455px;
   font-size: 15px;
   line-height: 1.8;
   color: #718078;
 }
-.ajakan-pembuka {
+
+.heroActions {
   display: flex;
   align-items: center;
   gap: 25px;
   margin-top: 29px;
 }
-.tombol {
+
+.btn {
   border: 0;
   display: inline-flex;
   align-items: center;
@@ -169,71 +195,85 @@ input {
     box-shadow 0.2s,
     background 0.2s;
 }
-.tombol:hover:not(:disabled) {
+
+.btn:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 9px 20px #138a4b2b;
 }
-.tombol-hijau {
+
+.btnPrimary {
   background: #138a4b;
   color: #fff;
 }
-.tombol-hijau:hover:not(:disabled) {
+
+.btnPrimary:hover:not(:disabled) {
   background: #096238;
 }
-.tombol-garis {
+
+.btnOutline {
   background: white;
   color: #138a4b;
   border: 1px solid #b9ddc5;
 }
-.tombol-kecil {
+
+.btnSmall {
   padding: 11px 17px;
   font-size: 11px;
 }
-.tombol:disabled {
+
+.btn:disabled {
   opacity: 0.48;
   cursor: not-allowed;
   box-shadow: none;
 }
-.tautan-tulisan {
+
+.textLink {
   font-size: 12px;
   font-weight: 700;
   color: #53675b;
 }
-.tautan-tulisan span {
+
+.textLink span {
   color: #138a4b;
   margin-left: 6px;
 }
-.pesan-pembuka {
+
+.heroNote {
   display: flex;
   align-items: center;
   gap: 13px;
   margin-top: 44px;
 }
-.ikon-bulat {
+
+.heroIcons {
   display: flex;
 }
-.ikon-bulat img {
+
+.heroIcons img {
   width: 29px;
   height: 29px;
   border: 2px solid white;
 }
 
-.pesan-pembuka p {
+.heroNote p {
   font-size: 10px;
   line-height: 1.5;
   color: #718078;
 }
-.pesan-pembuka strong {
+
+.heroNote strong {
   font-size: 11px;
   color: #172c22;
 }
-.sisi-gambar {
+
+.heroVisual {
   height: 390px;
   position: relative;
   display: grid;
   place-items: center;
 }
-.bingkai-gambar {
+
+.imageFrame {
   width: min(100%, 470px);
   height: 350px;
   border-radius: 48% 52% 42% 58%;
@@ -243,14 +283,16 @@ input {
   position: relative;
   overflow: hidden;
 }
-.gambar-pembuka {
+
+.heroImage {
   width: 100%;
   height: 100%;
   object-fit: contain;
   position: relative;
   z-index: 1;
 }
-.catatan-gambar {
+
+.imageNote {
   position: absolute;
   inset: 0;
   display: grid;
@@ -263,23 +305,27 @@ input {
   border-radius: inherit;
   background: linear-gradient(135deg, #eaf8ed, #f6fbf6);
 }
-.gambar-pembuka[src]:not([src=""]) + .catatan-gambar {
+
+.heroImage[src]:not([src=""]) + .imageNote {
   display: none;
 }
-.lingkaran {
+
+.circleDeco {
   position: absolute;
   border: 1px solid #ccebd4;
   border-radius: 50%;
   width: 410px;
   height: 410px;
 }
-.lingkaran-dua {
+
+.circleRight {
   width: 470px;
   height: 330px;
   transform: rotate(-24deg);
   border-color: #e0f1e4;
 }
-.kartu-melayang {
+
+.floatCard {
   position: absolute;
   z-index: 3;
   background: #fff;
@@ -291,31 +337,37 @@ input {
   align-items: center;
   gap: 10px;
 }
-.kartu-melayang b {
+
+.floatCard b {
   display: block;
   font-size: 11px;
 }
-.kartu-melayang small {
+
+.floatCard small {
   display: block;
   color: #718078;
   font-size: 9px;
   margin-top: 3px;
 }
-.kartu-melayang i {
+
+.floatCard i {
   font-size: 8px;
   color: #29b66b;
   margin-left: 9px;
 }
-.kartu-cek {
+
+.aiCard {
   top: 48px;
   right: -5px;
 }
-.kartu-bumi {
+
+.planetCard {
   bottom: 42px;
   left: -10px;
 }
-.ikon-melayang,
-.ikon-bumi {
+
+.aiIcon,
+.planetIcon {
   width: 32px;
   height: 32px;
   border-radius: 10px;
@@ -325,10 +377,13 @@ input {
   color: #138a4b;
   font-size: 20px;
 }
-.ikon-melayang img, .ikon-bumi img{
+
+.aiIcon img,
+.planetIcon img {
   width: 25px;
 }
-.daun {
+
+.leafDeco {
   position: absolute;
   z-index: -1;
   width: 65px;
@@ -336,49 +391,57 @@ input {
   transform: rotate(25deg);
   opacity: 0.8;
 }
-.daun-atas {
+
+.leafTop {
   top: 90px;
   left: -30px;
 }
-.daun-bawah {
+
+.leafBottom {
   bottom: 65px;
   right: -8px;
   transform: rotate(190deg);
 }
-.bagian {
+
+.section {
   max-width: 1180px;
   margin: auto;
   padding: 75px 4%;
 }
-.bagian-langkah {
+
+.stepsSection {
   border-top: 1px solid #edf3ee;
-  background-image: url(background.jpg);
+  background-image: url(./image/background.jpg);
   background-position-y: bottom;
   filter: brightness(20px);
   border-radius: 20px;
 }
 
-.judul-bagian {
+.sectionHeading {
   text-align: center;
 }
-.judul-bagian h2,
-.judul-tips h2 {
+
+.sectionHeading h2,
+.ecoHeading h2 {
   font: 800 34px Manrope;
   letter-spacing: -1.3px;
   margin: 12px 0;
 }
-.judul-tips > p {
+
+.ecoHeading > p {
   font-size: 13px;
   color: #718078;
   line-height: 1.7;
 }
-.daftar-langkah {
+
+.stepsList {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 15px;
   margin-top: 38px;
 }
-.kartu-langkah {
+
+.stepCard {
   background: white;
   border: 1px solid #eaf1eb;
   border-radius: 17px;
@@ -387,7 +450,8 @@ input {
   min-height: 178px;
   box-shadow: 0 7px 22px #183d2610;
 }
-.ikon-langkah {
+
+.stepIcon {
   width: 43px;
   height: 43px;
   border-radius: 14px;
@@ -398,10 +462,12 @@ input {
   font-size: 22px;
   margin-bottom: 18px;
 }
-.ikon-langkah img{
+
+.stepIcon img {
   width: 35px;
 }
-.nomor-langkah {
+
+.stepNumber {
   position: absolute;
   right: 20px;
   top: 23px;
@@ -409,16 +475,19 @@ input {
   font-weight: 800;
   color: #a5cbb0;
 }
-.kartu-langkah h3 {
+
+.stepCard h3 {
   font: 700 14px Manrope;
   margin-bottom: 8px;
 }
-.kartu-langkah p {
+
+.stepCard p {
   font-size: 11px;
   line-height: 1.65;
   color: #718078;
 }
-.bagian-pemindai {
+
+.scannerSection {
   max-width: 1180px;
   margin: 8px auto 30px;
   padding: 54px 4%;
@@ -430,21 +499,25 @@ input {
   border: 1px solid #e6f2e9;
   border-radius: 27px;
 }
-.kenalan-pemindai {
+
+.scannerIntro {
   padding: 24px 0;
 }
-.kenalan-pemindai h2 {
+
+.scannerIntro h2 {
   font: 800 39px/1.18 Manrope;
   letter-spacing: -1.7px;
   margin: 18px 0;
 }
-.kenalan-pemindai > p {
+
+.scannerIntro > p {
   font-size: 13px;
   color: #718078;
   line-height: 1.8;
   max-width: 330px;
 }
-.catatan-pemindai {
+
+.scannerTip {
   display: flex;
   gap: 12px;
   align-items: flex-start;
@@ -455,20 +528,24 @@ input {
   border-radius: 14px;
   max-width: 330px;
 }
-.catatan-pemindai > span {
+
+.scannerTip > span {
   color: #138a4b;
   font-size: 20px;
 }
-.catatan-pemindai p {
+
+.scannerTip p {
   font-size: 10px;
   line-height: 1.6;
   color: #718078;
 }
-.catatan-pemindai b {
+
+.scannerTip b {
   color: #172c22;
   font-size: 11px;
 }
-.info-kecil {
+
+.aiInfo {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -477,13 +554,15 @@ input {
   font-size: 10px;
   line-height: 1.4;
 }
-.info-kecil strong {
+
+.aiInfo strong {
   font: 800 23px Manrope;
   color: #138a4b;
   padding-right: 12px;
   border-right: 1px solid #c9e2d0;
 }
-.papan-pemindai {
+
+.scannerPanel {
   background: #fff;
   border: 1px solid #e5eee7;
   border-radius: 20px;
@@ -491,7 +570,8 @@ input {
   box-shadow: 0 14px 45px #173d2510;
   min-width: 0;
 }
-.baris-atas {
+
+.panelHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -500,40 +580,43 @@ input {
   font-size: 10px;
   color: #718078;
 }
-.baris-atas > div {
+
+.panelHeader > div {
   display: flex;
   align-items: center;
   gap: 8px;
 }
-.tanda-aman {
+
+.privateLabel {
   font-size: 8px;
   letter-spacing: 1px;
   color: #91a198;
 }
-.judul-pemindai {
+
+.scannerHeading {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin: 20px 0;
 }
-.judul-pemindai h3 {
+
+.scannerHeading h3 {
   font: 800 19px Manrope;
 }
-.judul-pemindai p {
+
+.scannerHeading p {
   font-size: 11px;
   color: #718078;
   margin-top: 5px;
 }
-.bintang-pemindai {
-  font-size: 28px;
-  color: #3bb96e;
-}
-.pilihan-foto {
+
+.uploadOptions {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
-.pilihan {
+
+.optionCard {
   background: #f8fcf9;
   border: 1px solid #e5f1e8;
   border-radius: 14px;
@@ -541,19 +624,23 @@ input {
   text-align: left;
   min-width: 0;
 }
-.pilihan-galeri {
+
+.galleryOption {
   cursor: pointer;
 }
-.pilihan h4 {
+
+.optionCard h4 {
   font: 700 13px Manrope;
   margin: 10px 0 4px;
 }
-.pilihan p {
+
+.optionCard p {
   font-size: 10px;
   color: #718078;
   margin-bottom: 13px;
 }
-.ikon-pilihan {
+
+.optionIcon {
   width: 34px;
   height: 34px;
   border-radius: 11px;
@@ -563,18 +650,21 @@ input {
   place-items: center;
   font-size: 20px;
 }
-.ikon-pilihan img{
+
+.optionIcon img {
   width: 28px;
 }
-.pilihan-galeri input {
+
+.galleryOption input {
   position: absolute;
   width: 1px;
   height: 1px;
   opacity: 0;
   pointer-events: none;
 }
-.kotak-kamera,
-.kotak-lihat {
+
+.cameraBox,
+.imagePreview {
   display: none;
   margin-top: 16px;
   padding: 13px;
@@ -582,26 +672,30 @@ input {
   border-radius: 14px;
   background: #fbfdfb;
 }
-.judul-gambar {
+
+.previewHeading {
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-size: 10px;
   margin-bottom: 10px;
 }
-.judul-gambar > span {
+
+.previewHeading > span {
   color: #718078;
   font-size: 9px;
 }
-.tombol-hapus {
+
+.btnRemove {
   border: 0;
   background: none;
   color: #b05b50;
   font-size: 10px;
   cursor: pointer;
 }
-#layar-kamera,
-#foto-sampah {
+
+#cameraScreen,
+#wasteImage {
   display: none;
   width: 100%;
   max-height: 310px;
@@ -609,44 +703,52 @@ input {
   border-radius: 10px;
   background: #eef4ef;
 }
-#layar-kamera {
+
+#cameraScreen {
   aspect-ratio: 16/9;
   object-fit: cover;
 }
-.tombol-kamera {
+
+.cameraControls {
   display: flex;
   justify-content: flex-end;
   gap: 9px;
   margin-top: 10px;
 }
-.baris-cek {
+
+.analyzeRow {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
   margin-top: 17px;
 }
-.status-siap {
+
+.readyStatus {
   display: flex;
   align-items: center;
   gap: 8px;
   font-size: 9px;
   color: #718078;
 }
-.titik-siap {
+
+.readyDot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: #d5dfd8;
 }
-.titik-siap.siap {
+
+.readyDot.ready {
   background: #2fbd70;
   box-shadow: 0 0 0 4px #2fbd701c;
 }
-.tombol-cek {
+
+.btnAnalyze {
   white-space: nowrap;
 }
-#hasil {
+
+#scanResult {
   display: flex;
   align-items: flex-start;
   gap: 13px;
@@ -660,129 +762,156 @@ input {
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-#hasil .ikon-hasil {
+
+#scanResult .resultIcon {
   width: 32px;
   height: 32px;
   flex: 0 0 32px;
   border-radius: 10px;
   background: #e5f5e9;
-  color: #138a4b;
   display: grid;
   place-items: center;
   font-size: 20px;
 }
-#hasil b {
+.resultIcon img{
+  width: 32px;
+}
+
+#scanResult b {
   font-size: 12px;
   color: #172c22;
 }
-#hasil p {
+
+#scanResult p {
   font-size: 10px;
   color: #718078;
   margin-top: 3px;
 }
-#hasil h3 {
+
+#scanResult h3 {
   font: 800 14px Manrope;
   color: #138a4b;
   margin: 0 0 8px;
 }
-#hasil .isi-hasil {
+
+#scanResult .resultContent {
   flex: 1;
   min-width: 0;
 }
-#hasil .jenis-sampah {
+
+#scanResult .wasteType {
   font: 800 20px Manrope;
   margin: 3px 0 7px;
   color: #172c22;
 }
-#hasil .garis-keyakinan {
+
+#scanResult .confidenceLine {
   height: 6px;
   background: #e3eee6;
   border-radius: 8px;
   overflow: hidden;
   margin: 6px 0 12px;
 }
-#hasil .isi-keyakinan {
+
+#scanResult .confidenceContent {
   height: 100%;
   background: #29aa61;
   border-radius: 8px;
 }
-#hasil .saran {
+
+#scanResult .recommendation {
   margin-top: 12px;
   padding: 12px;
   background: #eaf7ed;
   border-radius: 10px;
 }
-#hasil .saran strong {
+
+#scanResult .recommendation strong {
   display: block;
   color: #096238;
   font-size: 11px;
   margin-bottom: 4px;
 }
-#hasil .saran p {
+
+#scanResult .recommendation p {
   color: #526b5b;
   font-size: 10px;
 }
-.judul-tips {
+
+.ecoHeading {
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 30px;
 }
-.judul-tips > p {
+
+.ecoHeading > p {
   max-width: 340px;
 }
-.daftar-tips {
+
+.tipsList {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 17px;
   margin-top: 30px;
 }
-.kartu-tips {
+
+.tipCard {
   border: 1px solid #e8f0e9;
   border-radius: 17px;
   overflow: hidden;
   background: white;
 }
-.gambar-tips {
+
+.tipImage {
   height: 145px;
   background: #e9f6ec;
   display: grid;
   place-items: center;
   overflow: hidden;
 }
-.gambar-tips img {
+
+.tipImage img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
-.gambar-tips-satu {
+
+.tipReuse {
   background: #e6f5e9;
 }
-.gambar-tips-dua {
+
+.tipSort {
   background: #eef7e8;
 }
-.gambar-tips-tiga {
+
+.tipRecycle {
   background: #e4f3eb;
 }
-.isi-tips {
+
+.tipContent {
   padding: 18px;
 }
-.isi-tips > span {
+
+.tipContent > span {
   font-size: 8px;
   letter-spacing: 1.3px;
   font-weight: 800;
   color: #138a4b;
 }
-.isi-tips h3 {
+
+.tipContent h3 {
   font: 700 14px/1.4 Manrope;
   margin: 8px 0;
 }
-.isi-tips p {
+
+.tipContent p {
   font-size: 10px;
   color: #718078;
   line-height: 1.6;
 }
-.ajakan-bawah {
+
+.bottomCta {
   max-width: 1100px;
   margin: 20px auto 65px;
   padding: 35px 42px;
@@ -795,29 +924,34 @@ input {
   position: relative;
   overflow: hidden;
 }
-.ajakan-bawah h2 {
+
+.bottomCta h2 {
   font: 800 27px Manrope;
   margin: 9px 0;
 }
-.ajakan-bawah p {
+
+.bottomCta p {
   font-size: 11px;
   color: #718078;
 }
-.tombol-putih {
+
+.btnLight {
   background: white;
   color: #138a4b;
   z-index: 1;
 }
-.hiasan-ajakan {
+
+.ctaDecoration {
   position: absolute;
   right: 23%;
-  top: -40px;
-  font-size: 140px;
+  top: 30px;
+  width: 100px;
   color: #d4eddc;
-  opacity: 0.8;
+  opacity: 0.5;
   transform: rotate(-20deg);
 }
-.kaki-halaman {
+
+.footer {
   border-top: 1px solid #e9f0ea;
   padding: 25px max(calc((100% - 1100px) / 2), 5.5%);
   display: flex;
@@ -826,189 +960,238 @@ input {
   gap: 20px;
   color: #718078;
 }
-.merek-bawah .logo {
+
+.footerBrand .logoEco {
   width: 32px;
   height: 32px;
   font-size: 18px;
 }
-.merek-bawah b {
+
+.footerBrand b {
   font: 800 15px Manrope;
   color: #172c22;
 }
-.merek-bawah small {
+
+.footerBrand small {
   font-size: 7px;
 }
-.kaki-halaman > p,
-.kaki-halaman > a {
+
+.footer > p,
+.footer > a {
   font-size: 9px;
 }
-.kaki-halaman > a {
+
+.footer > a {
   font-weight: 700;
   color: #138a4b;
 }
+
 @media (max-width: 900px) {
-  .kepala-halaman {
+  .navbar {
     padding: 0 4%;
   }
-  .menu-atas {
+
+  .navMenu {
     gap: 17px;
   }
-  .pembuka {
+
+  .hero {
     padding-top: 55px;
     min-height: 460px;
   }
-  .pembuka h1 {
+
+  .hero h1 {
     font-size: 55px;
   }
-  .sisi-gambar {
+
+  .heroVisual {
     height: 330px;
   }
-  .bingkai-gambar {
+
+  .imageFrame {
     height: 300px;
   }
-  .bagian-pemindai {
+
+  .scannerSection {
     gap: 25px;
     padding: 35px 3%;
   }
-  .papan-pemindai {
+
+  .scannerPanel {
     padding: 18px;
   }
-  .kenalan-pemindai h2 {
+
+  .scannerIntro h2 {
     font-size: 34px;
   }
-  .ajakan-bawah {
+
+  .bottomCta {
     margin-left: 4%;
     margin-right: 4%;
   }
 }
+
 @media (max-width: 680px) {
   html {
     scroll-padding-top: 70px;
   }
-  .kepala-halaman {
+
+  .navbar {
     height: 68px;
     padding: 0 5%;
   }
-  .logo {
+
+  .logoEco {
     width: 34px;
     height: 34px;
     font-size: 21px;
   }
-  .nama-merek {
+
+  .brandName {
     font-size: 19px;
   }
-  .menu-atas {
+
+  .navMenu {
     display: none;
   }
-  .tombol-coba {
+
+  .btnNav {
     padding: 10px 14px;
     font-size: 10px;
   }
-  .pembuka {
+
+  .hero {
     display: flex;
     flex-direction: column;
     align-items: stretch;
     padding: 52px 6% 30px;
     min-height: 0;
   }
-  .tulisan-pembuka {
+
+  .heroContent {
     max-width: none;
   }
-  .pembuka h1 {
+
+  .hero h1 {
     font-size: clamp(43px, 12vw, 58px);
     letter-spacing: -2.8px;
     margin: 17px 0 14px;
   }
-  .penjelasan-pembuka {
+
+  .heroDesc {
     font-size: 13px;
     max-width: 480px;
   }
-  .ajakan-pembuka {
+
+  .heroActions {
     margin-top: 22px;
     gap: 18px;
   }
-  .tombol {
+
+  .btn {
     padding: 13px 18px;
   }
-  .pesan-pembuka {
+
+  .heroNote {
     margin-top: 25px;
   }
-  .sisi-gambar {
+
+  .heroVisual {
     height: 260px;
     margin-top: 14px;
   }
-  .bingkai-gambar {
+
+  .imageFrame {
     height: 245px;
     width: min(100%, 390px);
   }
-  .lingkaran {
+
+  .circleDeco {
     width: 270px;
     height: 270px;
   }
-  .lingkaran-dua {
+
+  .circleRight {
     width: 320px;
     height: 230px;
   }
-  .kartu-cek {
+
+  .aiCard {
     top: 15px;
     right: 0;
   }
-  .kartu-bumi {
+
+  .planetCard {
     bottom: 14px;
     left: 0;
   }
-  .kartu-melayang {
+
+  .floatCard {
     padding: 9px 11px;
   }
-  .kartu-melayang b {
+
+  .floatCard b {
     font-size: 9px;
   }
-  .kartu-melayang small {
+
+  .floatCard small {
     font-size: 8px;
   }
-  .ikon-melayang,
-  .ikon-bumi {
+
+  .aiIcon,
+  .planetIcon {
     width: 27px;
     height: 27px;
   }
-  .bagian {
+
+  .section {
     padding: 53px 6%;
   }
-  .judul-bagian h2,
-  .judul-tips h2 {
+
+  .sectionHeading h2,
+  .ecoHeading h2 {
     font-size: 28px;
   }
-  .judul-bagian p {
+
+  .sectionHeading p {
     font-size: 11px;
   }
-  .daftar-langkah {
+
+  .stepsList {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-top: 25px;
   }
-  .kartu-langkah {
+
+  .stepCard {
     padding: 17px;
     min-height: 160px;
   }
-  .ikon-langkah {
+
+  .stepIcon {
     width: 37px;
     height: 37px;
     margin-bottom: 13px;
   }
-  .ikon-langkah img{
+
+  .stepIcon img {
     width: 30px;
   }
-  .nomor-langkah {
+
+  .stepNumber {
     top: 18px;
     right: 15px;
   }
-  .kartu-langkah h3 {
+
+  .stepCard h3 {
     font-size: 12px;
   }
-  .kartu-langkah p {
+
+  .stepCard p {
     font-size: 10px;
   }
-  .bagian-pemindai {
+
+  .scannerSection {
     display: flex;
     flex-direction: column;
     gap: 22px;
@@ -1016,157 +1199,198 @@ input {
     padding: 27px 5%;
     border-radius: 21px;
   }
-  .kenalan-pemindai {
+
+  .scannerIntro {
     padding: 0;
   }
-  .kenalan-pemindai h2 {
+
+  .scannerIntro h2 {
     font-size: 32px;
     margin: 12px 0;
   }
-  .kenalan-pemindai > p {
+
+  .scannerIntro > p {
     font-size: 12px;
   }
-  .catatan-pemindai {
+
+  .scannerTip {
     margin-top: 17px;
     max-width: none;
   }
-  .info-kecil {
+
+  .aiInfo {
     display: none;
   }
-  .papan-pemindai {
+
+  .scannerPanel {
     width: 100%;
     padding: 15px;
     border-radius: 16px;
   }
-  .baris-atas {
+
+  .panelHeader {
     font-size: 9px;
   }
-  .tanda-aman {
+
+  .privateLabel {
     font-size: 7px;
   }
-  .judul-pemindai {
+
+  .scannerHeading {
     margin: 16px 0;
   }
-  .judul-pemindai h3 {
+
+  .scannerHeading h3 {
     font-size: 17px;
   }
-  .pilihan-foto {
+
+  .uploadOptions {
     gap: 8px;
   }
-  .pilihan {
+
+  .optionCard {
     padding: 12px;
   }
-  .pilihan h4 {
+
+  .optionCard h4 {
     font-size: 11px;
   }
-  .pilihan p {
+
+  .optionCard p {
     font-size: 9px;
     min-height: 25px;
   }
-  .tombol-kecil {
+
+  .btnSmall {
     font-size: 9px;
     padding: 10px 11px;
     gap: 7px;
   }
-  .baris-cek {
+
+  .analyzeRow {
     align-items: stretch;
     flex-direction: column;
   }
-  .status-siap {
+
+  .readyStatus {
     font-size: 9px;
   }
-  .tombol-cek {
+
+  .btnAnalyze {
     width: 100%;
   }
-  #hasil {
+
+  #scanResult {
     padding: 13px;
   }
-  .judul-tips {
+
+  .ecoHeading {
     display: block;
   }
-  .judul-tips > p {
+
+  .ecoHeading > p {
     margin-top: 8px;
     font-size: 11px;
   }
-  .daftar-tips {
+
+  .tipsList {
     grid-template-columns: 1fr;
     gap: 12px;
     margin-top: 22px;
   }
-  .kartu-tips {
+
+  .tipCard {
     display: grid;
     grid-template-columns: 112px 1fr;
     min-height: 120px;
   }
-  .gambar-tips {
+
+  .tipImage {
     height: 100%;
     min-height: 120px;
   }
-  .isi-tips {
+
+  .tipContent {
     padding: 13px;
   }
-  .isi-tips h3 {
+
+  .tipContent h3 {
     font-size: 12px;
   }
-  .isi-tips p {
+
+  .tipContent p {
     font-size: 9px;
   }
-  .ajakan-bawah {
+
+  .bottomCta {
     margin: 10px 4% 35px;
     padding: 25px 22px;
     align-items: flex-start;
     flex-direction: column;
   }
-  .ajakan-bawah h2 {
+
+  .bottomCta h2 {
     font-size: 23px;
   }
-  .ajakan-bawah p {
+
+  .bottomCta p {
     font-size: 10px;
     max-width: 240px;
   }
-  .hiasan-ajakan {
-    right: 0;
-    top: 0;
-    font-size: 100px;
+
+  .ctaDecoration {
+    right: 10px;
+    top: 30px;
+    width: 60px;
   }
-  .kaki-halaman {
+
+  .footer {
     padding: 22px 6%;
     flex-wrap: wrap;
   }
-  .kaki-halaman > p {
+
+  .footer > p {
     order: 3;
     width: 100%;
   }
 }
+
 @media (max-width: 380px) {
-  .ajakan-pembuka {
+  .heroActions {
     align-items: flex-start;
     flex-direction: column;
     gap: 13px;
   }
-  .pilihan-foto {
+
+  .uploadOptions {
     grid-template-columns: 1fr;
   }
-  .pilihan {
+
+  .optionCard {
     display: grid;
     grid-template-columns: 35px 1fr;
     column-gap: 10px;
     align-items: center;
   }
-  .pilihan .ikon-pilihan {
+
+  .optionCard .optionIcon {
     grid-row: span 2;
   }
-  .pilihan h4 {
+
+  .optionCard h4 {
     margin: 0;
   }
-  .pilihan p {
+
+  .optionCard p {
     margin: 3px 0 0;
   }
-  .pilihan .tombol {
+
+  .optionCard .btn {
     grid-column: 1/-1;
     margin-top: 10px;
   }
-  .kartu-tips {
+
+  .tipCard {
     grid-template-columns: 95px 1fr;
   }
 }
