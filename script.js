@@ -1,11 +1,8 @@
-
-// status aplikasi
 let model;
 let daftarKelas = [];
 let stream = null;
 let adaGambar = false;
 
-// elemen dari html
 const inputGambar = document.getElementById("imageInput");
 const pratinjau = document.getElementById("wasteImage");
 const kotakHasil = document.getElementById("scanResult");
@@ -24,8 +21,6 @@ btnAnalisis.disabled = true;
 btnStop.disabled = true;
 btnFoto.disabled = true;
 
-// saran daur ulang, dicocokkan lewat kata kunci di nama kelas
-// (sesuaikan dengan isi class_names.txt)
 const panduanDaurUlang = [
   {
     keys: ["plastic", "plastik"],
@@ -71,7 +66,6 @@ const panduanDaurUlang = [
   },
 ];
 
-// cari saran yang kata kuncinya ada di nama kelas
 function cariPanduan(label) {
   const teks = String(label || "").toLowerCase();
 
@@ -85,7 +79,6 @@ function cariPanduan(label) {
     }
   }
 
-  // kalau tidak ada yang cocok, pakai saran umum
   return {
     title: "Panduan pengelolaan",
     steps:
@@ -93,7 +86,6 @@ function cariPanduan(label) {
   };
 }
 
-// ubah tulisan petunjuk dan warna titiknya
 function ubahPetunjuk(pesan, siap) {
   if (teksPetunjuk) {
     teksPetunjuk.textContent = pesan;
@@ -110,7 +102,6 @@ function ubahPetunjuk(pesan, siap) {
   }
 }
 
-// tampilkan pesan di kotak hasil
 function tampilkanPesan(pesan, jenisPesan) {
   let ikon = "✧";
   let judul = "EcoLens update";
@@ -124,7 +115,6 @@ function tampilkanPesan(pesan, jenisPesan) {
   kotakHasil.innerHTML = `<div class="resultIcon">${ikon}</div><div><b>${judul}</b><p>${pesan}</p></div>`;
 }
 
-// load model + daftar kategori
 async function muatModel() {
   try {
     statusModel.textContent = "Menghubungkan model AI...";
@@ -147,7 +137,6 @@ async function muatModel() {
     const isiFile = await res.text();
     const baris = isiFile.split("\n");
 
-    // simpan tiap baris yang tidak kosong
     daftarKelas = [];
 
     for (let i = 0; i < baris.length; i++) {
@@ -184,10 +173,9 @@ async function muatModel() {
   }
 }
 
-// kamera
 btnBukaKamera.addEventListener("click", async function () {
   try {
-    // cek apakah kameranya masih hidup
+
     let masihHidup = false;
 
     if (stream) {
@@ -244,7 +232,6 @@ btnBukaKamera.addEventListener("click", async function () {
   }
 });
 
-// matikan kamera
 function matikanKamera() {
   if (stream) {
     const semuaTrack = stream.getTracks();
@@ -271,7 +258,6 @@ btnStop.addEventListener("click", function () {
   tampilkanPesan("Kamera telah dimatikan.");
 });
 
-// ambil foto dari video
 btnFoto.addEventListener("click", function () {
   if (!stream || !layarKamera.videoWidth) {
     tampilkanPesan(
@@ -312,7 +298,6 @@ btnFoto.addEventListener("click", function () {
   inputGambar.value = "";
 });
 
-// upload dari galeri
 inputGambar.addEventListener("change", function () {
   const file = this.files[0];
 
@@ -362,7 +347,6 @@ inputGambar.addEventListener("change", function () {
   matikanKamera();
 });
 
-// hapus gambar, balik ke awal
 btnHapus.addEventListener("click", function () {
   pratinjau.removeAttribute("src");
 
@@ -381,7 +365,6 @@ btnHapus.addEventListener("click", function () {
   );
 });
 
-// proses analisis
 btnAnalisis.addEventListener("click", async function () {
   if (!model) {
     tampilkanPesan(
@@ -412,14 +395,11 @@ btnAnalisis.addEventListener("click", async function () {
       "AI sedang memeriksa gambar dan menentukan kategori sampah."
     );
 
-    // ubah gambar jadi angka supaya bisa dibaca model
     input = tf.tidy(function () {
       const piksel = tf.browser.fromPixels(pratinjau);
       const diperkecil = piksel.resizeBilinear([224, 224]);
       const desimal = diperkecil.toFloat();
 
-      // Model memiliki layer Rescaling sendiri.
-      // Jangan normalisasi gambar dua kali.
       return desimal.expandDims(0);
     });
 
@@ -443,7 +423,6 @@ btnAnalisis.addEventListener("click", async function () {
     console.log("Jumlah output:", skor.length);
     console.log("Daftar kelas:", daftarKelas);
 
-    // cari skor paling tinggi
     let terbesar = 0;
 
     for (let i = 1; i < skor.length; i++) {
@@ -456,7 +435,6 @@ btnAnalisis.addEventListener("click", async function () {
     const persen = (skor[terbesar] * 100).toFixed(2);
     const panduan = cariPanduan(jenis);
 
-    // lebar bar harus di antara 0 sampai 100
     let lebarBar = Number(persen);
 
     if (lebarBar < 0) {
@@ -512,8 +490,6 @@ btnAnalisis.addEventListener("click", async function () {
   }
 });
 
-// jalankan model saat halaman dibuka
 muatModel();
 
-// matikan kamera saat halaman ditutup
 window.addEventListener("beforeunload", matikanKamera);
