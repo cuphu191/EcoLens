@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="id">
   <head>
@@ -18,23 +17,61 @@
   <body>
     <header class="navbar">
       <a class="brand" href="#home" aria-label="EcoLens Home">
-        <span class="logoEco" aria-hidden="true">E</span>
+        <img src="./image/logoEco.png" alt="logoEco" class="logoEco" />
         <span class="brandName">
           Eco<span>Lens</span><small>SEE IT. SORT IT. GO GREEN.</small>
         </span>
       </a>
 
-      <nav class="navMenu" aria-label="Navigasi utama">
+      <button class="menuToggle" id="menuToggle" type="button"
+        aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="navMenu" id="navMenu" aria-label="Navigasi utama">
         <a class="active" href="#home">Home</a>
         <a href="#howItWorks">How It Works</a>
         <a href="#scanner">AI Scanner</a>
         <a href="#ecoTips">Eco Tips</a>
+        <a href="#articles">Articles</a>
+        <a href="#myArticles" id="myArticlesNav">My Articles</a>
       </nav>
 
-      <a class="btnNav" href="#scanner">Try EcoLens <span>></span></a>
+      <div class="navActions">
+        <button class="authNavButton" id="openAuth" type="button">Login / Sign Up</button>
+        <button class="authNavButton" id="logoutButton" type="button" hidden>Logout</button>
+        <a class="btnNav" href="#scanner">Try EcoLens <span>></span></a>
+      </div>
     </header>
 
-    <main>
+
+    <section class="authModal" id="authModal" hidden aria-label="Account">
+      <div class="authPanel" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <button class="authClose" id="closeAuth" type="button" aria-label="Close">×</button>
+        <span class="sectionTag">ECOLENS ACCOUNT</span>
+        <h2 id="authTitle">Welcome to EcoLens</h2>
+        <p class="authDescription">Login atau buat akun untuk menulis dan mengelola artikel milikmu.</p>
+        <div class="authTabs">
+          <button type="button" class="authTab active" data-auth-mode="login">Login</button>
+          <button type="button" class="authTab" data-auth-mode="signup">Sign Up</button>
+        </div>
+        <form id="authForm">
+          <label>Nama
+            <input id="authName" type="text" maxlength="60" autocomplete="name" placeholder="Nama kamu" />
+          </label>
+          <label>Email
+            <input id="authEmail" type="email" required autocomplete="email" placeholder="nama@email.com" />
+          </label>
+          <label>Password
+            <input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Minimal 6 karakter" />
+          </label>
+          <p class="authMessage" id="authMessage" aria-live="polite"></p>
+          <button class="btn btnPrimary authSubmit" type="submit" id="authSubmit">Login</button>
+        </form>
+        <p class="authDisclaimer">Demo akun: data disimpan di browser ini saja. Jangan gunakan password asli.</p>
+      </div>
+    </section>
+   <main>
       <section class="hero" id="home">
         <div class="heroContent">
           <div class="sectionTag">
@@ -51,10 +88,12 @@
 
           <div class="heroActions">
             <a class="btn btnPrimary" href="#scanner">
-              Mulai Scan <span>→</span>
+              Mulai Scan 
+              <img src="./image/right-arrow.png" alt="" class="iconKecil"/>
             </a>
             <a class="textLink" href="#howItWorks">
-              Pelajari cara kerja <span>↓</span>
+              Pelajari cara kerja 
+              <img src="./image/arrows.png" alt="" class="arrowCamera"/>
             </a>
           </div>
 
@@ -91,7 +130,6 @@
               <b>AI Detection</b>
               <small>Smart recognition</small>
             </span>
-            <i>●</i>
           </div>
 
           <div class="floatCard planetCard">
@@ -172,7 +210,7 @@
           </p>
 
           <div class="scannerTip">
-            <span><img src="" alt="" /></span>
+            <span><img src="./image/tips.png" alt="" /></span>
             <p>
               <b>Tips untuk hasil terbaik</b><br />
               Gunakan pencahayaan yang cukup dan pastikan objek terlihat jelas.
@@ -213,7 +251,7 @@
                 class="btn btnPrimary btnSmall"
                 id="openCamera"
               >
-                Buka Kamera <span>→</span>
+                Buka Kamera <img src="./image/arrow.png" alt="" class="arrowCamera"/>
               </button>
             </div>
 
@@ -224,7 +262,7 @@
               <h4>Upload Image</h4>
               <p>Pilih foto dari galeri</p>
               <span class="btn btnOutline btnSmall">
-                Pilih File <span>＋</span>
+                Pilih File <img src="./image/plus.png" alt="" class="iconKecil"/>
               </span>
               <input
                 type="file"
@@ -271,15 +309,11 @@
           <div class="imagePreview" id="previewArea">
             <div class="previewHeading">
               <b>Image preview</b>
-              <button
-                type="button"
-                id="removeImage"
-                class="btnRemove"
-              >
-                Remove image ×
+              <button type="button" id="removeImage" class="btnRemove">
+                Remove image x
               </button>
             </div>
-            <img id="wasteImage" alt="Preview gambar sampah" />
+            <img id="wasteImage" "Preview gambar sampah" />
           </div>
 
           <div class="analyzeRow">
@@ -329,7 +363,7 @@
           <article class="tipCard">
             <div class="tipImage tipReuse">
               <img
-                src="images/tip-reuse.png"
+                src="./image/tip-reuse.jpg"
                 alt="Ilustrasi menggunakan kembali barang"
               />
             </div>
@@ -343,17 +377,17 @@
           </article>
 
           <article class="tipCard">
-            <div class="tipImage tipSort">
+            <div class="tipImage tipReduce">
               <img
-                src="images/tip-separate.png"
+                src="./image/tip-reduce.jpg"
                 alt="Ilustrasi memilah sampah"
               />
             </div>
             <div class="tipContent">
-              <span>TIP 02 · SORT</span>
-              <h3>Pisahkan sampah berdasarkan jenisnya.</h3>
+              <span>TIP 02 · Reduce</span>
+              <h3>Kurangi penggunaan barang.</h3>
               <p>
-                Pemilahan dari rumah membantu proses daur ulang.
+                Kurangin penggunaan plastik sekali pakai dan pilih produk ramah lingkungan.
               </p>
             </div>
           </article>
@@ -361,7 +395,7 @@
           <article class="tipCard">
             <div class="tipImage tipRecycle">
               <img
-                src="images/tip-recycle.png"
+                src="./image/tip-recycle.jpg"
                 alt="Ilustrasi daur ulang"
               />
             </div>
@@ -376,6 +410,118 @@
         </div>
       </section>
 
+      <section class="articlesSection section" id="articles">
+        <div class="articlesHeading">
+          <div>
+            <span class="sectionTag">ECO COMMUNITY</span>
+            <h2>Explore <span>Articles.</span></h2>
+            <p>Share knowledge, ideas, and inspiration for a greener future.</p>
+          </div>
+
+          <button type="button" class="btn btnPrimary" id="openArticleForm">
+            <img src="./image/plus.png" alt="" class="inlineIcon">
+            Write an Article
+          </button>
+        </div>
+
+        <div class="articleTools">
+          <label class="articleSearch" for="articleSearch">
+            <img src="./image/search.png" alt="Search">
+            <input
+              type="search"
+              id="articleSearch"
+              placeholder="Search articles..."
+              autocomplete="off"
+            >
+          </label>
+
+          <select id="articleCategory" aria-label="Filter article category">
+            <option value="all">All Categories</option>
+            <option value="Recycling">Recycling</option>
+            <option value="Sustainability">Sustainability</option>
+            <option value="Waste Management">Waste Management</option>
+            <option value="Environment">Environment</option>
+          </select>
+        </div>
+
+        <div class="articleFormBox" id="articleFormBox" hidden>
+          <div class="articleFormHeading">
+            <div>
+              <span class="sectionTag">SHARE YOUR KNOWLEDGE</span>
+              <h3>Create an Article</h3>
+            </div>
+
+            <button
+              type="button"
+              class="articleClose"
+              id="closeArticleForm"
+              aria-label="Close form"
+            >
+              <img src="./image/close.png" alt="Close">
+            </button>
+          </div>
+
+          <form id="articleForm">
+            <div class="articleFormGrid">
+              <label>
+                Author name
+                <inputid="articleAuthor" type="text" maxlength="60" placeholder="Login terlebih dahulu" readonly required>
+              </label>
+
+              <label>
+                Article category
+                <select id="articleCategoryInput" required>
+                  <option value="">Choose category</option>
+                  <option>Recycling</option>
+                  <option>Sustainability</option>
+                  <option>Waste Management</option>
+                  <option>Environment</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              Article title
+              <input id="articleTitle" type="text" maxlength="120" placeholder="Write an interesting title" required>
+            </label>
+
+            <label>
+              Article content
+              <textarea id="articleContent" rows="6" maxlength="5000" placeholder="Share your article here..." required></textarea>
+            </label>
+
+            <div class="articleFormActions">
+              <button type="button" class="btn btnOutline" id="cancelArticle">
+                Cancel
+              </button>
+
+              <button type="submit" class="btn btnPrimary">
+                Publish Article
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="articlesGrid" id="articlesGrid" aria-live="polite"></div>
+
+        <p class="articleEmpty" id="articleEmpty">
+          Belum ada artikel. Jadilah yang pertama membagikan artikel!
+        </p>
+      </section>
+
+
+      <section class="myArticlesSection section" id="myArticles">
+        <div class="articlesHeading">
+          <div>
+            <span class="sectionTag">YOUR CONTRIBUTIONS</span>
+            <h2>My <span>Articles.</span></h2>
+            <p>Artikel yang kamu buat menggunakan akun ini.</p>
+          </div>
+        </div>
+        <div class="articlesGrid" id="myArticlesGrid" aria-live="polite"></div>
+        <p class="articleEmpty" id="myArticlesEmpty">Login untuk melihat artikel milikmu.</p>
+      </section>
+
       <section class="bottomCta">
         <div>
           <span class="sectionTag">
@@ -388,7 +534,8 @@
         </div>
 
         <a class="btn btnLight" href="#scanner">
-          Start scanning <span>→</span>
+          Start scanning 
+          <img src="./image/right-arrow.png" alt="" class="iconKecil"/>
         </a>
 
         <img class="ctaDecoration" src="./image/recycle.png" alt="Decoration image"></img>
@@ -405,10 +552,12 @@
       </div>
 
       <p>© 2026 EcoLens. A small step for a cleaner planet.</p>
-      <a href="#home">Back to top ↑</a>
+      <a href="#home">Back to top</a>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
     <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script src="article.js"></script>
   </body>
 </html>
